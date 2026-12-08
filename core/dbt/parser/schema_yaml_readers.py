@@ -35,6 +35,9 @@ from dbt.artifacts.resources import (
     MetricTypeParams,
     NonAdditiveDimension,
     QueryParams,
+    RoleKey,
+    RoleKeyEntity,
+    RoleTypeOverride,
     SavedQueryConfig,
     SemanticLayerElementConfig,
     WhereFilter,
@@ -82,6 +85,7 @@ from dbt.contracts.graph.unparsed import (
     UnparsedNonAdditiveDimension,
     UnparsedNonAdditiveDimensionV2,
     UnparsedQueryParams,
+    UnparsedRoleKey,
     UnparsedSavedQuery,
     UnparsedSemanticModel,
     UnparsedSemanticModelConfig,
@@ -786,12 +790,35 @@ class SemanticModelParser(YamlReader):
                     description=unparsed.description,
                     label=unparsed.label,
                     role=unparsed.role,
+                    entity=unparsed.entity,
                     expr=unparsed.expr,
                     config=SemanticLayerElementConfig(meta=unparsed.config.get("meta", {})),
                 )
             )
 
         return entities
+
+    def _get_role_key(self, unparsed: Optional[UnparsedRoleKey]) -> Optional[RoleKey]:
+        if unparsed is None:
+            return None
+        return RoleKey(
+            dimension=unparsed.dimension,
+            entities=[
+                RoleKeyEntity(
+                    entity=unparsed_entity.entity,
+                    type=(
+                        EntityType(unparsed_entity.type)
+                        if unparsed_entity.type is not None
+                        else None
+                    ),
+                    role_types=[
+                        RoleTypeOverride(role=override.role, type=EntityType(override.type))
+                        for override in unparsed_entity.role_types
+                    ],
+                )
+                for unparsed_entity in unparsed.entities
+            ],
+        )
 
     def _get_non_additive_dimension(
         self, unparsed: Optional[UnparsedNonAdditiveDimension]
@@ -892,6 +919,7 @@ class SemanticModelParser(YamlReader):
             model=unparsed.model,
             defaults=unparsed.defaults,
             primary_entity=unparsed.primary_entity,
+            role_key=self._get_role_key(unparsed.role_key),
             entities=entities,
             measures=measures,
             unparsed_measures=unparsed.measures,
@@ -1005,6 +1033,7 @@ class SemanticModelParser(YamlReader):
                         type=column.entity.type,
                         description=column.entity.description,
                         label=column.entity.label,
+                        entity=column.entity.entity,
                         # When the entity name differs from the column name, set expr
                         # to the column name so MetricFlow queries the correct warehouse column.
                         expr=column.name if column.entity.name != column.name else None,
@@ -1038,6 +1067,7 @@ class SemanticModelParser(YamlReader):
                     type=EntityType(unparsed_entity.type),
                     description=unparsed_entity.description,
                     label=unparsed_entity.label,
+                    entity=unparsed_entity.entity,
                     expr=unparsed_entity.expr,
                     config=SemanticLayerElementConfig(meta=unparsed_entity.config.get("meta", {})),
                 )
@@ -1093,6 +1123,7 @@ class SemanticModelParser(YamlReader):
             model=f"ref('{patch.name}')",
             defaults=Defaults(agg_time_dimension=patch.agg_time_dimension),
             primary_entity=patch.primary_entity,
+            role_key=self._get_role_key(patch.role_key),
             entities=entities,
             dimensions=dimensions,
             # Measures are not part of the v2 YAML design.
@@ -1109,6 +1140,7 @@ class SemanticModelParser(YamlReader):
         model: str,
         defaults,
         primary_entity,
+        role_key: Optional[RoleKey],
         entities: List[Entity],
         dimensions: List[Dimension],
         measures: List[Measure],  # v1 only
@@ -1167,6 +1199,7 @@ class SemanticModelParser(YamlReader):
             dimensions=dimensions,
             defaults=defaults,
             primary_entity=primary_entity,
+            role_key=role_key,
             config=config,
             unrendered_config=unrendered_config,
             group=config.group,

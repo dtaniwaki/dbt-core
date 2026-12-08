@@ -846,6 +846,17 @@
                                 "unique"
                               ]
                             },
+                            "entity": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "default": null
+                            },
                             "description": {
                               "anyOf": [
                                 {
@@ -2106,6 +2117,17 @@
                                 "unique"
                               ]
                             },
+                            "entity": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "default": null
+                            },
                             "description": {
                               "anyOf": [
                                 {
@@ -2977,6 +2999,17 @@
                                 "primary",
                                 "unique"
                               ]
+                            },
+                            "entity": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "default": null
                             },
                             "description": {
                               "anyOf": [
@@ -3986,6 +4019,17 @@
                                 "primary",
                                 "unique"
                               ]
+                            },
+                            "entity": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "default": null
                             },
                             "description": {
                               "anyOf": [
@@ -5115,6 +5159,17 @@
                                 "primary",
                                 "unique"
                               ]
+                            },
+                            "entity": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "default": null
                             },
                             "description": {
                               "anyOf": [
@@ -6716,6 +6771,17 @@
                                 "unique"
                               ]
                             },
+                            "entity": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "default": null
+                            },
                             "description": {
                               "anyOf": [
                                 {
@@ -7587,6 +7653,17 @@
                                 "primary",
                                 "unique"
                               ]
+                            },
+                            "entity": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "default": null
                             },
                             "description": {
                               "anyOf": [
@@ -8791,6 +8868,17 @@
                                 "primary",
                                 "unique"
                               ]
+                            },
+                            "entity": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "default": null
                             },
                             "description": {
                               "anyOf": [
@@ -10289,6 +10377,17 @@
                                 "primary",
                                 "unique"
                               ]
+                            },
+                            "entity": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "default": null
                             },
                             "description": {
                               "anyOf": [
@@ -11972,6 +12071,17 @@
                             "primary",
                             "unique"
                           ]
+                        },
+                        "entity": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "default": null
                         },
                         "description": {
                           "anyOf": [
@@ -15205,6 +15315,17 @@
                                       "unique"
                                     ]
                                   },
+                                  "entity": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ],
+                                    "default": null
+                                  },
                                   "description": {
                                     "anyOf": [
                                       {
@@ -16465,6 +16586,17 @@
                                       "unique"
                                     ]
                                   },
+                                  "entity": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ],
+                                    "default": null
+                                  },
                                   "description": {
                                     "anyOf": [
                                       {
@@ -17336,6 +17468,17 @@
                                       "primary",
                                       "unique"
                                     ]
+                                  },
+                                  "entity": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ],
+                                    "default": null
                                   },
                                   "description": {
                                     "anyOf": [
@@ -18345,6 +18488,17 @@
                                       "primary",
                                       "unique"
                                     ]
+                                  },
+                                  "entity": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ],
+                                    "default": null
                                   },
                                   "description": {
                                     "anyOf": [
@@ -19474,6 +19628,17 @@
                                       "primary",
                                       "unique"
                                     ]
+                                  },
+                                  "entity": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ],
+                                    "default": null
                                   },
                                   "description": {
                                     "anyOf": [
@@ -21075,6 +21240,17 @@
                                       "unique"
                                     ]
                                   },
+                                  "entity": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ],
+                                    "default": null
+                                  },
                                   "description": {
                                     "anyOf": [
                                       {
@@ -21946,6 +22122,17 @@
                                       "primary",
                                       "unique"
                                     ]
+                                  },
+                                  "entity": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ],
+                                    "default": null
                                   },
                                   "description": {
                                     "anyOf": [
@@ -23150,6 +23337,17 @@
                                       "primary",
                                       "unique"
                                     ]
+                                  },
+                                  "entity": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ],
+                                    "default": null
                                   },
                                   "description": {
                                     "anyOf": [
@@ -24648,6 +24846,17 @@
                                       "primary",
                                       "unique"
                                     ]
+                                  },
+                                  "entity": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ],
+                                    "default": null
                                   },
                                   "description": {
                                     "anyOf": [
@@ -26322,6 +26531,17 @@
                                       "primary",
                                       "unique"
                                     ]
+                                  },
+                                  "entity": {
+                                    "anyOf": [
+                                      {
+                                        "type": "string"
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ],
+                                    "default": null
                                   },
                                   "description": {
                                     "anyOf": [
@@ -29124,6 +29344,17 @@
                             ],
                             "default": null
                           },
+                          "entity": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null
+                          },
                           "expr": {
                             "anyOf": [
                               {
@@ -29514,6 +29745,28 @@
                               }
                             ],
                             "default": null
+                          },
+                          "datatype": {
+                            "anyOf": [
+                              {
+                                "enum": [
+                                  "string",
+                                  "integer",
+                                  "decimal",
+                                  "float",
+                                  "boolean",
+                                  "date",
+                                  "time",
+                                  "datetime",
+                                  "datetime_tz",
+                                  "opaque"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "default": null
                           }
                         },
                         "additionalProperties": false,
@@ -29680,6 +29933,84 @@
                       "anyOf": [
                         {
                           "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "default": null
+                    },
+                    "role_key": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "title": "RoleKey",
+                          "properties": {
+                            "dimension": {
+                              "type": "string"
+                            },
+                            "entities": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "title": "RoleKeyEntity",
+                                "properties": {
+                                  "entity": {
+                                    "type": "string"
+                                  },
+                                  "type": {
+                                    "anyOf": [
+                                      {
+                                        "enum": [
+                                          "foreign",
+                                          "natural",
+                                          "primary",
+                                          "unique"
+                                        ]
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ],
+                                    "default": null
+                                  },
+                                  "role_types": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "title": "RoleTypeOverride",
+                                      "properties": {
+                                        "role": {
+                                          "type": "string"
+                                        },
+                                        "type": {
+                                          "enum": [
+                                            "foreign",
+                                            "natural",
+                                            "primary",
+                                            "unique"
+                                          ]
+                                        }
+                                      },
+                                      "additionalProperties": false,
+                                      "required": [
+                                        "role",
+                                        "type"
+                                      ]
+                                    }
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "required": [
+                                  "entity"
+                                ]
+                              }
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "dimension"
+                          ]
                         },
                         {
                           "type": "null"
@@ -30790,6 +31121,17 @@
                   ],
                   "default": null
                 },
+                "entity": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
+                },
                 "expr": {
                   "anyOf": [
                     {
@@ -31180,6 +31522,28 @@
                     }
                   ],
                   "default": null
+                },
+                "datatype": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "string",
+                        "integer",
+                        "decimal",
+                        "float",
+                        "boolean",
+                        "date",
+                        "time",
+                        "datetime",
+                        "datetime_tz",
+                        "opaque"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null
                 }
               },
               "additionalProperties": false,
@@ -31346,6 +31710,84 @@
             "anyOf": [
               {
                 "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "role_key": {
+            "anyOf": [
+              {
+                "type": "object",
+                "title": "RoleKey",
+                "properties": {
+                  "dimension": {
+                    "type": "string"
+                  },
+                  "entities": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "title": "RoleKeyEntity",
+                      "properties": {
+                        "entity": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "anyOf": [
+                            {
+                              "enum": [
+                                "foreign",
+                                "natural",
+                                "primary",
+                                "unique"
+                              ]
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "default": null
+                        },
+                        "role_types": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "title": "RoleTypeOverride",
+                            "properties": {
+                              "role": {
+                                "type": "string"
+                              },
+                              "type": {
+                                "enum": [
+                                  "foreign",
+                                  "natural",
+                                  "primary",
+                                  "unique"
+                                ]
+                              }
+                            },
+                            "additionalProperties": false,
+                            "required": [
+                              "role",
+                              "type"
+                            ]
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "entity"
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "dimension"
+                ]
               },
               {
                 "type": "null"
@@ -32490,6 +32932,17 @@
                             "primary",
                             "unique"
                           ]
+                        },
+                        "entity": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "default": null
                         },
                         "description": {
                           "anyOf": [

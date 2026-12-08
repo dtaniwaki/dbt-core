@@ -103,6 +103,7 @@ class ColumnDimension(dbtClassMixin):
 class ColumnEntity(dbtClassMixin):
     name: str
     type: EntityType
+    entity: Optional[str] = None
     description: Optional[str] = None
     label: Optional[str] = None
     config: Dict[str, Any] = field(default_factory=dict)

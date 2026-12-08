@@ -1,0 +1,6 @@
+kind: Features
+body: Add entity identity (entity) to semantic model entities and role_key to semantic models
+time: 2026-12-09T01:38:01.501884+09:00
+custom:
+    Author: dtaniwaki
+    Issue: TBD
