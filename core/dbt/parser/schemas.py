@@ -784,6 +784,7 @@ class NodePatchParser(PatchParser[NodeTarget, ParsedNodePatch], Generic[NodeTarg
         derived_semantics = None
         agg_time_dimension = None
         primary_entity = None
+        role_key = None
 
         if isinstance(block.target, UnparsedModelUpdate):
             deprecation_date = block.target.deprecation_date
@@ -806,6 +807,7 @@ class NodePatchParser(PatchParser[NodeTarget, ParsedNodePatch], Generic[NodeTarg
             derived_semantics = block.target.derived_semantics
             agg_time_dimension = block.target.agg_time_dimension
             primary_entity = block.target.primary_entity
+            role_key = block.target.role_key
         return ParsedNodePatch(
             name=block.target.name,
             original_file_path=block.target.original_file_path,
@@ -827,6 +829,7 @@ class NodePatchParser(PatchParser[NodeTarget, ParsedNodePatch], Generic[NodeTarg
             derived_semantics=derived_semantics,
             agg_time_dimension=agg_time_dimension,
             primary_entity=primary_entity,
+            role_key=role_key,
         )
 
     def parse_patch(self, block: TargetBlock[NodeTarget], refs: ParserRef) -> None:

@@ -84,6 +84,7 @@ from dbt.contracts.graph.unparsed import (
     UnparsedColumn,
     UnparsedDerivedSemantics,
     UnparsedMetricV2,
+    UnparsedRoleKey,
     UnparsedSemanticModelConfig,
     UnparsedSourceDefinition,
     UnparsedSourceTableDefinition,
@@ -1782,6 +1783,9 @@ class SemanticModel(GraphNode, SemanticModelResource):
     def same_primary_entity(self, old: "SemanticModel") -> bool:
         return self.primary_entity == old.primary_entity
 
+    def same_role_key(self, old: "SemanticModel") -> bool:
+        return self.role_key == old.role_key
+
     def same_group(self, old: "SemanticModel") -> bool:
         return self.group == old.group
 
@@ -1801,6 +1805,7 @@ class SemanticModel(GraphNode, SemanticModelResource):
             and self.same_measures(old)
             and self.same_config(old)
             and self.same_primary_entity(old)
+            and self.same_role_key(old)
             and self.same_group(old)
             and True
         )
@@ -1915,6 +1920,7 @@ class ParsedNodePatch(ParsedPatch):
     derived_semantics: Optional[UnparsedDerivedSemantics] = None
     agg_time_dimension: Optional[str] = None
     primary_entity: Optional[str] = None
+    role_key: Optional[UnparsedRoleKey] = None
     freshness: Optional[ModelFreshness] = None
 
 

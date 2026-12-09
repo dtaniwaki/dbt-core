@@ -2984,6 +2984,12 @@
             "null"
           ]
         },
+        "entity": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "expr": {
           "type": "string"
         },
@@ -3111,6 +3117,12 @@
           ]
         },
         "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "entity": {
           "type": [
             "string",
             "null"
@@ -8060,6 +8072,16 @@
             "null"
           ]
         },
+        "role_key": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/RoleKey"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "semantic_model": {
           "anyOf": [
             {
@@ -8545,6 +8567,91 @@
             "string",
             "null"
           ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "RoleKey": {
+      "type": "object",
+      "required": [
+        "dimension",
+        "values"
+      ],
+      "properties": {
+        "dimension": {
+          "type": "string"
+        },
+        "entities": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/definitions/RoleKeyEntity"
+          }
+        },
+        "values": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "dynamic"
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "RoleKeyEntity": {
+      "type": "object",
+      "required": [
+        "entity"
+      ],
+      "properties": {
+        "entity": {
+          "type": "string"
+        },
+        "role_types": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/definitions/RoleTypeOverride"
+          }
+        },
+        "type": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/ColumnPropertiesEntityType"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "RoleTypeOverride": {
+      "type": "object",
+      "required": [
+        "role",
+        "type"
+      ],
+      "properties": {
+        "role": {
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/definitions/ColumnPropertiesEntityType"
         }
       },
       "additionalProperties": false

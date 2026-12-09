@@ -219,9 +219,30 @@ class UnparsedDerivedDimensionV2(UnparsedDimensionV2):
 
 
 @dataclass
+class UnparsedRoleTypeOverride(dbtClassMixin):
+    role: str
+    type: str  # EntityType enum
+
+
+@dataclass
+class UnparsedRoleKeyEntity(dbtClassMixin):
+    entity: str
+    type: Optional[str] = None  # EntityType enum
+    role_types: List[UnparsedRoleTypeOverride] = field(default_factory=list)
+
+
+@dataclass
+class UnparsedRoleKey(dbtClassMixin):
+    dimension: str
+    values: Union[Literal["dynamic"], List[str]]
+    entities: List[UnparsedRoleKeyEntity] = field(default_factory=list)
+
+
+@dataclass
 class UnparsedEntityBase(dbtClassMixin):
     type: str  # EntityType enum
     name: Optional[str] = None
+    entity: Optional[str] = None
     description: Optional[str] = None
     label: Optional[str] = None
     config: Dict[str, Any] = field(default_factory=dict)
@@ -599,6 +620,7 @@ class UnparsedModelUpdate(UnparsedNodeUpdate):
     # values instead.
     semantic_model: Union[UnparsedSemanticModelConfig, bool, None] = None
     primary_entity: Optional[str] = None
+    role_key: Optional[UnparsedRoleKey] = None
     agg_time_dimension: Optional[str] = None
     metrics: Optional[List[UnparsedMetricV2]] = None
     derived_semantics: Optional[UnparsedDerivedSemantics] = None
@@ -993,6 +1015,7 @@ class UnparsedSemanticModel(dbtClassMixin):
     dimensions: List[UnparsedDimension] = field(default_factory=list)
     hierarchies: List[UnparsedDimensionHierarchy] = field(default_factory=list)
     primary_entity: Optional[str] = None
+    role_key: Optional[UnparsedRoleKey] = None
 
 
 @dataclass
