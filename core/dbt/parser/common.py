@@ -256,6 +256,7 @@ class ParserRef:
                 entity = ColumnEntity(
                     name=column.entity.name or column.name,
                     type=EntityType(column.entity.type),
+                    entity=column.entity.entity,
                     description=column.entity.description or column.description,
                     label=column.entity.label,
                     config=column.entity.config or {},

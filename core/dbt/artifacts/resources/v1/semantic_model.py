@@ -1,6 +1,6 @@
 import time
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Any, Dict, List, Literal, Optional, Sequence, Union
 
 from metricflow_semantic_interfaces.references import (
     DimensionReference,
@@ -117,14 +117,39 @@ class Dimension(dbtClassMixin):
 
 
 @dataclass
+class RoleTypeOverride(dbtClassMixin):
+    role: str
+    type: EntityType
+
+
+@dataclass
+class RoleKeyEntity(dbtClassMixin):
+    entity: str
+    type: Optional[EntityType] = None
+    role_types: Sequence[RoleTypeOverride] = field(default_factory=list)
+
+
+@dataclass
+class RoleKey(dbtClassMixin):
+    dimension: str
+    values: Union[Literal["dynamic"], List[str]]
+    entities: Sequence[RoleKeyEntity] = field(default_factory=list)
+
+
+@dataclass
 class Entity(dbtClassMixin):
     name: str
     type: EntityType
     description: Optional[str] = None
     label: Optional[str] = None
     role: Optional[str] = None
+    entity: Optional[str] = None
     expr: Optional[str] = None
     config: Optional[SemanticLayerElementConfig] = None
+
+    @property
+    def identity(self) -> str:
+        return self.entity if self.entity is not None else self.name
 
     @property
     def reference(self) -> EntityReference:
@@ -194,6 +219,7 @@ class SemanticModel(GraphResource):
     config: SemanticModelConfig = field(default_factory=SemanticModelConfig)
     unrendered_config: Dict[str, Any] = field(default_factory=dict)
     primary_entity: Optional[str] = None
+    role_key: Optional[RoleKey] = None
     group: Optional[str] = None
 
     @property

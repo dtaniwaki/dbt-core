@@ -41,6 +41,7 @@ dependencies = [
     "dbt-adapters @ git+https://github.com/dbt-labs/dbt-adapters.git@main#subdirectory=dbt-adapters",
     "dbt-tests-adapter @ git+https://github.com/dbt-labs/dbt-adapters.git@main#subdirectory=dbt-tests-adapter",
     "dbt-common @ git+https://github.com/dbt-labs/dbt-common.git@main",
+    "metricflow @ git+https://github.com/dtaniwaki/metricflow@8c384abab5a0664841e8ecfc6daf3f51cf6701e5",
     "dbt-postgres @ git+https://github.com/dbt-labs/dbt-adapters.git@main#subdirectory=dbt-postgres",
     # Code quality
     "pre-commit~=3.7.0",
@@ -174,6 +175,7 @@ dependencies = [
     "dbt-adapters @ git+https://github.com/dbt-labs/dbt-adapters.git@main#subdirectory=dbt-adapters",
     "dbt-tests-adapter @ git+https://github.com/dbt-labs/dbt-adapters.git@main#subdirectory=dbt-tests-adapter",
     "dbt-common @ git+https://github.com/dbt-labs/dbt-common.git@main",
+    "metricflow @ git+https://github.com/dtaniwaki/metricflow@8c384abab5a0664841e8ecfc6daf3f51cf6701e5",
     "dbt-postgres @ git+https://github.com/dbt-labs/dbt-adapters.git@main#subdirectory=dbt-postgres",
     # Testing
     "pre-commit~=3.7.0",
