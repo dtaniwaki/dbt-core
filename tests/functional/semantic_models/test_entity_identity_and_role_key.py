@@ -7,6 +7,12 @@ import pytest
 from metricflow_semantic_interfaces.implementations.elements.entity import (
     PydanticEntity,
 )
+from metricflow_semantic_interfaces.implementations.role_key import (
+    PydanticRoleKey,
+)
+from metricflow_semantic_interfaces.implementations.semantic_model import (
+    PydanticSemanticModel,
+)
 from metricflow_semantic_interfaces.type_enums import EntityType
 
 from dbt.contracts.graph.manifest import Manifest
@@ -18,8 +24,10 @@ from tests.functional.assertions.test_runner import dbtTestRunner
 from tests.functional.semantic_models.fixtures import simple_metricflow_time_spine_sql
 
 requires_entity_identity_support = pytest.mark.skipif(
-    "entity" not in PydanticEntity.__fields__,
-    reason="the installed MetricFlow does not support Entity.entity",
+    "entity" not in PydanticEntity.__fields__
+    or "role_key" not in PydanticSemanticModel.__fields__
+    or "values" not in PydanticRoleKey.__fields__,
+    reason="the installed MetricFlow does not support Entity.entity or role_key values",
 )
 
 users_sql = """
@@ -87,6 +95,7 @@ listing_scores_v1_yml = """
         create_metric: true
     role_key:
       dimension: score_kind
+      values: [guest, host]
       entities:
         - entity: rated_user
           type: foreign
@@ -123,6 +132,7 @@ models:
     agg_time_dimension: created_at
     role_key:
       dimension: score_kind
+      values: [guest, host]
       entities:
         - entity: rated_user
           type: foreign
@@ -188,6 +198,7 @@ def read_semantic_models(project) -> Dict[str, Any]:
 
 EXPECTED_ROLE_KEY_V1 = {
     "dimension": "score_kind",
+    "values": ["guest", "host"],
     "entities": [
         {
             "entity": "rated_user",
@@ -277,6 +288,7 @@ class TestSemanticManifestEntityIdentityAndRoleKeyV2:
         assert semantic_entities["listing_score"]["entity"] is None
         assert semantic_listing_scores["role_key"] == {
             "dimension": "score_kind",
+            "values": ["guest", "host"],
             "entities": [
                 EXPECTED_ROLE_KEY_V1["entities"][0],
                 {

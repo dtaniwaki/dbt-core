@@ -803,6 +803,7 @@ class SemanticModelParser(YamlReader):
             return None
         return RoleKey(
             dimension=unparsed.dimension,
+            values=unparsed.values,
             entities=[
                 RoleKeyEntity(
                     entity=unparsed_entity.entity,

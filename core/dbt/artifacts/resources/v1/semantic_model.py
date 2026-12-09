@@ -1,6 +1,6 @@
 import time
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Any, Dict, List, Literal, Optional, Sequence, Union
 
 from metricflow_semantic_interfaces.references import (
     DimensionReference,
@@ -132,6 +132,7 @@ class RoleKeyEntity(dbtClassMixin):
 @dataclass
 class RoleKey(dbtClassMixin):
     dimension: str
+    values: Union[Literal["dynamic"], List[str]]
     entities: Sequence[RoleKeyEntity] = field(default_factory=list)
 
 

@@ -217,6 +217,7 @@ class UnparsedRoleKeyEntity(dbtClassMixin):
 @dataclass
 class UnparsedRoleKey(dbtClassMixin):
     dimension: str
+    values: Union[Literal["dynamic"], List[str]]
     entities: List[UnparsedRoleKeyEntity] = field(default_factory=list)
 
 

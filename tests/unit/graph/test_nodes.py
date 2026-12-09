@@ -278,11 +278,22 @@ class TestSemanticModel:
 
         assert not default_semantic_model.same_contents(default_semantic_model_copy)
 
+    def test_semantic_model_same_contents_update_role_key_values(
+        self, default_semantic_model: SemanticModel
+    ):
+        default_semantic_model.role_key = RoleKey(dimension="score_kind", values=["guest"])
+        default_semantic_model_copy = deepcopy(default_semantic_model)
+        default_semantic_model_copy.role_key = RoleKey(
+            dimension="score_kind", values=["guest", "host"]
+        )
+
+        assert not default_semantic_model.same_contents(default_semantic_model_copy)
+
     def test_semantic_model_same_contents_update_role_key(
         self, default_semantic_model: SemanticModel
     ):
         default_semantic_model_copy = deepcopy(default_semantic_model)
-        default_semantic_model_copy.role_key = RoleKey(dimension="score_kind")
+        default_semantic_model_copy.role_key = RoleKey(dimension="score_kind", values="dynamic")
 
         assert not default_semantic_model.same_contents(default_semantic_model_copy)
 

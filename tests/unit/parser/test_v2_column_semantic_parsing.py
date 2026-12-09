@@ -197,3 +197,19 @@ class TestParserRefEntityAdd:
         assert isinstance(col_info.entity, ColumnEntity)
         assert col_info.entity.name == "org_id"
         assert col_info.entity.description == "Foreign key to orgs"
+
+    def test_entity_identity_is_carried_to_column_entity(self):
+        col_info = self._add_column(
+            name="user_id",
+            entity=UnparsedColumnEntityV2(name="rated_user", type="foreign", entity="user"),
+        )
+        assert isinstance(col_info.entity, ColumnEntity)
+        assert col_info.entity.entity == "user"
+
+    def test_entity_identity_defaults_to_none(self):
+        col_info = self._add_column(
+            name="user_id",
+            entity=UnparsedColumnEntityV2(name="rated_user", type="foreign"),
+        )
+        assert isinstance(col_info.entity, ColumnEntity)
+        assert col_info.entity.entity is None

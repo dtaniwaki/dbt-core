@@ -16,6 +16,7 @@ from dbt_common.dataclass_schema import ValidationError
 
 ROLE_KEY_DICT = {
     "dimension": "score_kind",
+    "values": ["guest", "host"],
     "entities": [
         {
             "entity": "rated_user",
@@ -107,17 +108,18 @@ class TestRoleKey:
 
     def test_role_key_requires_dimension(self):
         with pytest.raises(ValidationError):
-            UnparsedRoleKey.validate({"entities": []})
+            UnparsedRoleKey.validate({"values": "dynamic", "entities": []})
 
     def test_role_key_rejects_unknown_field(self):
         with pytest.raises(ValidationError):
-            UnparsedRoleKey.validate({"dimension": "score_kind", "roles": []})
+            UnparsedRoleKey.validate({"dimension": "score_kind", "values": "dynamic", "roles": []})
 
     def test_role_type_override_requires_type(self):
         with pytest.raises(ValidationError):
             UnparsedRoleKey.validate(
                 {
                     "dimension": "score_kind",
+                    "values": "dynamic",
                     "entities": [{"entity": "a", "role_types": [{"role": "x"}]}],
                 }
             )
@@ -126,6 +128,7 @@ class TestRoleKey:
         role_key = _parser()._get_role_key(UnparsedRoleKey.from_dict(ROLE_KEY_DICT))
         assert role_key == RoleKey(
             dimension="score_kind",
+            values=["guest", "host"],
             entities=[
                 RoleKeyEntity(
                     entity="rated_user",
@@ -138,6 +141,19 @@ class TestRoleKey:
                 RoleKeyEntity(entity="listing"),
             ],
         )
+
+    def test_role_key_requires_values(self):
+        with pytest.raises(ValidationError):
+            UnparsedRoleKey.validate({"dimension": "score_kind"})
+
+    def test_role_key_accepts_dynamic_values(self):
+        role_key = UnparsedRoleKey.from_dict({"dimension": "score_kind", "values": "dynamic"})
+        assert role_key.values == "dynamic"
+        assert _parser()._get_role_key(role_key).values == "dynamic"
+
+    def test_role_key_rejects_other_string_values(self):
+        with pytest.raises(ValidationError):
+            UnparsedRoleKey.validate({"dimension": "score_kind", "values": "guest"})
 
     def test_missing_role_key_converts_to_none(self):
         assert _parser()._get_role_key(None) is None

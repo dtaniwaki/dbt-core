@@ -29949,6 +29949,19 @@
                             "dimension": {
                               "type": "string"
                             },
+                            "values": {
+                              "anyOf": [
+                                {
+                                  "const": "dynamic"
+                                },
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              ]
+                            },
                             "entities": {
                               "type": "array",
                               "items": {
@@ -30009,7 +30022,8 @@
                           },
                           "additionalProperties": false,
                           "required": [
-                            "dimension"
+                            "dimension",
+                            "values"
                           ]
                         },
                         {
@@ -31726,6 +31740,19 @@
                   "dimension": {
                     "type": "string"
                   },
+                  "values": {
+                    "anyOf": [
+                      {
+                        "const": "dynamic"
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    ]
+                  },
                   "entities": {
                     "type": "array",
                     "items": {
@@ -31786,7 +31813,8 @@
                 },
                 "additionalProperties": false,
                 "required": [
-                  "dimension"
+                  "dimension",
+                  "values"
                 ]
               },
               {

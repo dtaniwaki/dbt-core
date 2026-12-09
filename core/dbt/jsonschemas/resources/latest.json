@@ -8574,7 +8574,8 @@
     "RoleKey": {
       "type": "object",
       "required": [
-        "dimension"
+        "dimension",
+        "values"
       ],
       "properties": {
         "dimension": {
@@ -8588,6 +8589,22 @@
           "items": {
             "$ref": "#/definitions/RoleKeyEntity"
           }
+        },
+        "values": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "dynamic"
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
         }
       },
       "additionalProperties": false
