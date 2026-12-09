@@ -7,9 +7,7 @@ import pytest
 from metricflow_semantic_interfaces.implementations.elements.entity import (
     PydanticEntity,
 )
-from metricflow_semantic_interfaces.implementations.role_key import (
-    PydanticRoleKey,
-)
+from metricflow_semantic_interfaces.implementations.role_key import PydanticRoleKey
 from metricflow_semantic_interfaces.implementations.semantic_model import (
     PydanticSemanticModel,
 )
