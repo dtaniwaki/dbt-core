@@ -108,3 +108,75 @@ class TestV2InlineMetricsPartialParsing:
         assert result.success, result.exception
         assert len(result.result.metrics) == 2
         assert len(result.result.semantic_models) == 1
+
+
+_schema_with_role_key = """
+models:
+  - name: fct_revenue
+    semantic_model: true
+    agg_time_dimension: ds
+    role_key:
+      dimension: kind
+      values: {values}
+    columns:
+      - name: id
+        entity:
+          type: primary
+          name: id_entity
+      - name: kind
+        dimension: categorical
+      - name: revenue_date
+        granularity: day
+        dimension:
+          name: ds
+          type: time
+    metrics:
+      - name: simple_revenue
+        type: simple
+        agg: count
+        expr: id
+"""
+
+_fct_revenue_with_kind_sql = "select 1 as id, 'a' as kind, current_date as revenue_date"
+
+
+class TestRoleKeyPartialParsing:
+    @pytest.fixture(scope="class")
+    def models(self):
+        return {
+            "schema.yml": _schema_with_role_key.format(values="[a]"),
+            "fct_revenue.sql": _fct_revenue_with_kind_sql,
+            "metricflow_time_spine.sql": _metricflow_time_spine_sql,
+        }
+
+    def test_role_key_values_change_is_reparsed(self, project):
+        runner = dbtTestRunner()
+
+        result = runner.invoke(["parse"])
+        assert result.success, result.exception
+        semantic_model = result.result.semantic_models["semantic_model.test.fct_revenue"]
+        assert semantic_model.role_key.values == ["a"]
+
+        write_file(
+            _schema_with_role_key.format(values="[a, b]"),
+            project.project_root,
+            "models",
+            "schema.yml",
+        )
+
+        result = runner.invoke(["parse"])
+        assert result.success, result.exception
+        semantic_model = result.result.semantic_models["semantic_model.test.fct_revenue"]
+        assert semantic_model.role_key.values == ["a", "b"]
+
+        write_file(
+            _schema_with_role_key.format(values="dynamic"),
+            project.project_root,
+            "models",
+            "schema.yml",
+        )
+
+        result = runner.invoke(["parse"])
+        assert result.success, result.exception
+        semantic_model = result.result.semantic_models["semantic_model.test.fct_revenue"]
+        assert semantic_model.role_key.values == "dynamic"
